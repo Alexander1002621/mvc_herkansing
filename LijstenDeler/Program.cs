@@ -1,7 +1,16 @@
+using LijstenDeler.Data;
+using LijstenDeler.Models;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddDbContext<LijstjeDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("LocalDBConnection")));
+builder.Services.AddIdentity<CustomUser, IdentityRole>().AddEntityFrameworkStores<LijstjeDbContext>();
+
 
 var app = builder.Build();
 
@@ -17,7 +26,7 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
-
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllerRoute(
